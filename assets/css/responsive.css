@@ -1,0 +1,263 @@
+/* ==========================================================================
+   Regavim – responsive.css
+   Breakpoints (match the approved design):
+     < 760px   mobile  – 6 cols, 16px gutter, 20px margin   (defaults in main.css)
+     >= 760px  desktop – 12 cols, 24px gutter, 80px margin
+     >= 1300px full header (inline nav); below it the burger menu is used
+     >= 1464px donate page: text column and payment frame side by side
+   ========================================================================== */
+
+/* ---------- Desktop (>= 760px) ---------- */
+@media (min-width: 760px) {
+  :root {
+    --margin: 80px;
+    --gutter: 24px;
+    --cols: 12;
+
+    --hdr-gap: 90px;
+    --logo-w: 106.5px;
+    --logo-h: 123px;
+    --hdr-pad: 20px;
+
+    --fs-hero: 52px;
+    --lh-hero: 66px;
+    --fs-hero-sub: 32px;
+    --lh-hero-sub: 26px;
+    --fs-stat: 40px;
+    --lh-stat: 66px;
+    --fs-stat-label: 24px;
+    --lh-stat-label: 35px;
+    --fs-h2: 40px;
+    --fs-h2-join: 48px;
+    --fs-h2-section: 52px;
+    --lh-h2-section: 66px;
+    --fs-h3-dept: 52px;
+    --lh-h3-dept: 66px;
+    --fs-h3-feature: 40px;
+    --fs-h3-card: 36px;
+    --fs-newsletter-p: 24px;
+    --lh-body: 100%;
+    --sec-pt-1: 111px;
+    --sec-pt-2: 123px;
+    --sec-gap: 100px;
+    --h2-mb: 47px;
+    --join-mt: 83.777px;
+    --ft-gap: clamp(20px, calc((min(100vw, 1920px) - 160px) / 32), 60px);
+  }
+
+  .title-page { font-size: 36px; }
+  .body-text--tight { line-height: 1.4; }
+
+  /* header */
+  .site-header__inner { gap: 48px; }
+  .logo {
+    position: relative;
+    left: auto;
+    z-index: auto;
+    width: 213px;
+    margin-right: 13px;
+  }
+  .lang-switch--header { display: flex; }
+  .lang-switch--menu, .mobile-menu__donate { display: none; }
+  .burger { border: 1px solid #000; margin-inline-start: auto; }
+  .header-donate {
+    position: relative;
+    left: auto;
+    width: 138.616px;
+    height: 34.775px;
+    padding: 5px 0;
+    border-radius: 78px;
+    font-size: 20px;
+    line-height: 100%;
+  }
+  .mobile-menu {
+    left: var(--margin);
+    right: 260px;
+    border: 1px solid #000;
+    border-top: 0;
+    border-radius: 0 0 4px 4px;
+  }
+  .side-tab { display: flex; }
+
+  /* hero */
+  .hero { margin-top: 2.7px; min-height: 596.682px; padding: 0; }
+  .hero__title { grid-column: 2 / 10; margin-bottom: 48px; }
+  .hero__stats { grid-column: 6 / 13; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0; }
+  .stat { min-height: 144.375px; }
+  .stat:nth-child(2n) { border-left: 1px solid #fff; }
+  .stat:nth-child(4n) { border-left: 0; }
+
+  /* banner + breadcrumb */
+  .banner { height: 188.5px; margin-top: 2.7px; padding: 0 266px 0 52px; }
+  .banner__text { font-size: 40px; }
+  .crumb { padding-top: 18px; }
+
+  /* about / map composition */
+  .about__text { grid-column: 1 / 5; }
+  .map-visual {
+    grid-column: 5 / 13;
+    max-width: 1083px;
+    aspect-ratio: 1083 / 594;
+    overflow: visible;
+  }
+  .map-visual__stage { width: 100%; transform: none; }
+
+  /* join */
+  .join { padding: 35px 0 18px; }
+  .join__content { grid-column: 2 / 6; }
+  .join--gap { margin-top: var(--sec-gap); }
+
+  /* departments */
+  .dept-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-bottom: 0; }
+  .dept-tab {
+    height: 68.635px;
+    margin-bottom: -1px;
+    padding: 8px;
+    border-radius: 4px 4px 0 0;
+    font-size: 24px;
+  }
+  .dept-tab.is-active, .dept-tab.is-active:hover { background: var(--c-bg); color: #000; border-bottom-color: var(--c-bg); }
+  .dept-panel { min-height: 543.37px; padding: 36px 0; }
+  .dept-panel__text { grid-column: 2 / 6; grid-row: 1; padding-bottom: 69px; }
+  .dept-panel__media { grid-column: 6 / 12; min-height: 300px; }
+  .dept-panel__divider { display: block; }
+  .dept-panel__img { grid-column: 2 / -1; }
+
+  /* agenda */
+  .feature { padding: 17px 0 24px; }
+  .feature__img { grid-column: 1 / 6; margin-right: 14px; min-height: 369.785px; }
+  .feature__body { grid-column: 7 / 12; }
+  .card { grid-column: span 4; }
+  .card__img { height: 250px; }
+  .card--news { min-height: 683px; }
+  .card--news .card__img { height: 316.826px; }
+  .card--news .card__body { padding: 0 19px; }
+
+  /* newsletter */
+  .newsletter__text { grid-column: 3 / 7; }
+  .newsletter__form { grid-column: 7 / 11; }
+
+  /* footer */
+  .ft-group--nav { margin-right: calc(var(--ft-gap) + 1px); }
+  .ft-group--areas { padding-right: var(--ft-gap); border-right: 1px solid #fff; }
+  .site-footer__cols { flex-wrap: nowrap; gap: 48px var(--ft-gap); }
+  .ft-lists { gap: 8px calc(var(--ft-gap) * 1.5); }
+  .social { align-self: auto; justify-content: flex-start; gap: 16px 24px; }
+  .site-footer__bar-in {
+    padding: 0 var(--margin);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .ft-legal { order: 0; flex-direction: row; align-items: center; gap: 8px; }
+  .ft-legal__sep { display: inline; }
+  .ft-copy, .ft-credit { order: 0; align-self: auto; margin-top: 0; }
+
+  /* arrows on hover (desktop only) */
+  .btn--arrow::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    margin-top: -5.5px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0;
+    transform: translateX(6px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .btn--arrow:hover::after { opacity: 1; transform: translateX(0); }
+  .btn--arrow-light::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M13 7H5' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M7 2.5L1 7l6 4.5z' fill='%23fff'/%3E%3C/svg%3E"); }
+  .btn--arrow-brown::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M13 7H5' stroke='%23613711' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M7 2.5L1 7l6 4.5z' fill='%23613711'/%3E%3C/svg%3E"); }
+  .btn--arrow-dark::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M13 7H5' stroke='%23000' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3Cpath d='M7 2.5L1 7l6 4.5z' fill='%23000'/%3E%3C/svg%3E"); }
+
+  /* about page */
+  .intro { padding-top: 40px; }
+  .intro__text { grid-column: 1 / 5; gap: 24px; }
+  .intro__group { grid-column: 5 / 13; }
+  .goals__list { grid-column: 1 / 6; }
+  .goals__image { grid-column: 6 / 13; grid-row: 1; min-height: 315px; }
+  .goal__title { font-size: 36px; }
+  .areas__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+  /* district / department */
+  .page-intro-pt { padding-top: 60px; }
+  .title-page--lg { font-size: 36px; }
+  .dept-media { grid-column: 6 / 13; }
+  .donate-banner { min-height: 300px; padding: 40px 80px; }
+  .donate-banner__tree { display: block; }
+
+  /* publications */
+  .pubs { padding-top: 40px; }
+  .pubs__lead { font-size: 24px; }
+  .card--pub { min-height: 560px; }
+
+  /* donate */
+  .donate { padding-top: 60px; }
+  .donate__pay { grid-column: 1 / -1; }
+  .fund-panel { min-height: 240px; }
+  .fund-panel__text { padding: 32px; }
+  .fund-panel__title { font-size: 36px; }
+  .pay-frame { min-height: 720px; }
+}
+
+@media (min-width: 760px) {
+  .dept-intro__text { grid-column: 1 / 6; }
+  .dept-intro__text.is-narrow { grid-column: 1 / 5; }
+  .dept-intro__body { gap: 0; }
+}
+
+/* ---------- Header below 1300px: burger menu, compact header ---------- */
+@media (min-width: 760px) and (max-width: 1299px) {
+  .banner { padding-right: 160px; }
+  .dept-tab { font-size: 18px; }
+}
+
+/* ---------- Mobile-only overrides ---------- */
+@media (max-width: 759px) {
+  .site-header.is-menu-open .logo { left: 0; }
+  .site-header.is-menu-open .header-donate { display: none; }
+  .social { justify-content: space-between; }
+}
+
+/* ---------- Full header (>= 1300px) ---------- */
+@media (min-width: 1300px) {
+  :root {
+    --hdr-h: 119.788px;
+    --logo-w: 213px;
+    --logo-h: 246px;
+    --hdr-pad: 45px;
+  }
+  .site-header.is-compact {
+    --hdr-h: 72px;
+    --logo-w: 106.5px;
+    --logo-h: 123px;
+    --hdr-pad: 20px;
+  }
+  .main-nav { display: flex; }
+  .burger, .mobile-menu { display: none; }
+}
+
+/* ---------- Mid width (600px+) ---------- */
+@media (min-width: 600px) {
+  .ways { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Donate: wide two-column layout ---------- */
+@media (min-width: 1464px) {
+  .donate__side { grid-column: 1 / 7; grid-row: 1; min-height: 720px; }
+  .donate__pay { grid-column: 7 / 13; grid-row: 1; }
+  .donate__note { grid-column: 1 / 7; grid-row: 2; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .wA, .wB, .wC { animation: none !important; }
+  * { scroll-behavior: auto !important; }
+  .logo, .btn, .main-nav__link, .social__link { transition: none !important; }
+}
