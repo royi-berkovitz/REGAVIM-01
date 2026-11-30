@@ -51,7 +51,7 @@ regavim-site/
 עמודים עם תוכן דינמי: `district.html?d=north|yosh|jerusalem|center|negev`, `department.html?d=field|research|parliament|media|legal|intl|green`, `donate.html?d=general|research|field|...`.
 
 ## מפה
-קבצי SVG בתיקיית `assets/map/` – אחד לכל מצב (`map-default`, `map-north`, `map-yosh`, `map-jerusalem`, `map-center`, `map-negev`), בגודל ובמיקום זהים כך שהם נערמים. שמות המחוזות הם קישורים HTML אמיתיים (`.map-pill`), לא חלק מהתמונה. הקבצים נוצרו מרכיבי Figma שיובאו, לא מקובץ וקטור מקורי של המעצב.
+המפה מורכבת משכבות בתוך `.map-visual__map`: `assets/map/map-base.svg` (צורות המחוזות, שקיפות 64%), `assets/map/map-texture.png` (המרקם הכחול, מופיע כ-`.map-texture` ב-CSS), וקבצי הדגשה לכל מחוז (`map-north`, `map-yosh`, `map-jerusalem`, `map-center`, `map-negev`). ההדגשה מוצגת בעזרת `mix-blend-mode: hard-light` מעל המרקם, כמו בעיצוב. כל הקבצים באותו גודל ומיקום כך שהם נערמים. שמות המחוזות הם קישורים HTML אמיתיים (`.map-pill`), לא חלק מהתמונה. הקבצים נוצרו מרכיבי Figma שיובאו, לא מקובץ וקטור מקורי של המעצב. מרקם המפה הוקטן ל-640px רוחב לצורך משקל.
 
 ## דרישות דפדפן
 המפה מתאימה את גודל הטקסט לגודלה באמצעות `cqw` (container query units), `aspect-ratio`, `clip-path`, `subgrid`. נתמך בדפדפנים עדכניים (Chrome/Edge/Safari 16+/Firefox 110+). לא נבדקו דפדפנים ישנים.

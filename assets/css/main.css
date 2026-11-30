@@ -579,6 +579,7 @@ input::placeholder { color: #707070; }
   top: 1.4682%;
   width: 21.4518%;
   height: 98.0418%;
+  isolation: isolate;
 }
 .map-img {
   position: absolute;
@@ -587,10 +588,23 @@ input::placeholder { color: #707070; }
   width: 120.0898%;
   height: 109.7241%;
   max-width: none;
-  visibility: hidden;
   pointer-events: none;
 }
-.map-img--default { visibility: visible; }
+.map-img--base { visibility: visible; }
+/* region highlights blend with the base + texture below them (as in the design) */
+.map-img--north, .map-img--yosh, .map-img--jerusalem, .map-img--center, .map-img--negev {
+  visibility: hidden;
+  mix-blend-mode: hard-light;
+}
+.map-texture {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 93.0845%;
+  height: 99.9995%;
+  background: url("../map/map-texture.png") center / cover no-repeat;
+  pointer-events: none;
+}
 .map-pill {
   position: absolute;
   z-index: 2;
@@ -615,12 +629,7 @@ input::placeholder { color: #707070; }
 .map-pill--center    { left: -24.6517%; top: 36.9128%; width: 55.9393%; }
 .map-pill--negev     { left: 19.5747%;  top: 67.7874%; width: 43.0616%; }
 
-/* active region: show the matching variant, hide the default */
-.map-visual__map[data-region="north"] .map-img--default,
-.map-visual__map[data-region="yosh"] .map-img--default,
-.map-visual__map[data-region="jerusalem"] .map-img--default,
-.map-visual__map[data-region="center"] .map-img--default,
-.map-visual__map[data-region="negev"] .map-img--default { visibility: hidden; }
+/* active region: show the matching highlight */
 .map-visual__map[data-region="north"] .map-img--north,
 .map-visual__map[data-region="yosh"] .map-img--yosh,
 .map-visual__map[data-region="jerusalem"] .map-img--jerusalem,
